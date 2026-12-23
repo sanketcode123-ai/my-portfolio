@@ -1,147 +1,481 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio | AI & DS Engineer</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090707">
+  <meta name="description" content="Sanket Kshirsagar — AI & Data Science student.">
+  <title>Sanket Kshirsagar | AI & Data Science</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="script.js" defer></script>
 </head>
+
 <body>
+  <div class="noise"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <canvas id="particleCanvas"></canvas>
 
-    <header>
-        <nav class="navbar">
-            <h2 class="logo">MyPortfolio<span>.</span></h2>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
-        </nav>
-    </header>
+  <header class="site-header" id="top">
+    <a class="brand" href="#home">SANKET<span>.</span></a>
 
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <p class="welcome">WELCOME TO MY PORTFOLIO</p>
-            <h1>Hi, I'm <span>Sanket Kshirsagar</span></h1>
-            <h2>AI & Data Science Engineer</h2>
-            <p>
-                I am a Final Year Engineering Student passionate about
-                Artificial Intelligence, Data Science and Technology.
-            </p>
-            <div class="hero-buttons">
-                <a href="#projects" class="btn">View My Work</a>
-                <a href="#contact" class="btn btn-outline">Contact Me</a>
+    <button class="menu-toggle" id="menuToggle">
+      <i data-lucide="menu"></i>
+    </button>
+
+    <nav class="nav-links" id="navMenu">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="theme-toggle" id="themeToggle">
+      <i data-lucide="sun-moon"></i>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero section-shell" id="home">
+      <div class="hero-copy reveal">
+        <div class="eyebrow">
+          <span class="status-dot"></span>
+          AVAILABLE FOR OPPORTUNITIES
+        </div>
+
+        <p class="hero-kicker">HELLO, I'M</p>
+
+        <h1>Sanket<br>
+          <span class="accent-text">Kshirsagar.</span>
+        </h1>
+
+        <div class="role-line">
+          I build with <span id="typingText">Python</span>
+          <span class="typing-cursor">|</span>
+        </div>
+
+        <p class="hero-description">
+          Final-year B.Tech student in Artificial Intelligence & Data Science,
+          exploring intelligent systems, data and practical software.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">
+            Explore my work
+            <i data-lucide="arrow-up-right"></i>
+          </a>
+
+          <a class="button button-ghost" href="Sanket_Resume1.pdf" download>
+            Download resume
+            <i data-lucide="download"></i>
+          </a>
+        </div>
+
+        <div class="social-row">
+          <a href="https://github.com/sanketcode123-ai" target="_blank">
+            <i data-lucide="github"></i>
+          </a>
+
+          <a href="https://www.linkedin.com/in/sanket-kshirsagar-506591392" target="_blank">
+            <i data-lucide="linkedin"></i>
+          </a>
+
+          <a href="mailto:kshirsagarsanket553@gmail.com">
+            <i data-lucide="mail"></i>
+          </a>
+
+          <span class="social-caption">LET'S CONNECT</span>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="visual-orbit orbit-one"></div>
+        <div class="visual-orbit orbit-two"></div>
+        <div class="hero-glow"></div>
+
+        <div class="portrait-card" id="portraitCard">
+          <div class="portrait-topline">
+            <span>PROFILE / 001</span>
+            <span class="live-indicator">● ONLINE</span>
+          </div>
+
+          <div class="portrait-image">
+            <img src="profile.jpg/profile_photo.jpeg" alt="Sanket Kshirsagar"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+
+            <div class="image-placeholder">
+              <i data-lucide="user-round"></i>
+              <span>Add your profile photo</span>
+              <small>profile.jpg/profile_photo.jpeg</small>
             </div>
-        </div>
-    </section>
+          </div>
 
-    <section id="about" class="section">
-        <h2 class="section-title">About <span>Me</span></h2>
-        <div class="about-content">
-            <div class="about-card">
-                <h3>Who Am I?</h3>
-                <p>
-                    Hello! I am an AI & Data Science Engineering student
-                    currently pursuing my 8th semester.
-                    I am interested in Python, Machine Learning,
-                    Artificial Intelligence and Data Analytics.
-                    I love learning new technologies and building
-                    innovative projects.
-                </p>
-                <p><strong>Education:</strong> B.Tech in AI & DS</p>
-                <p><strong>Status:</strong> Final Year Student</p>
+          <div class="portrait-footer">
+            <div>
+              <strong>Sanket Kshirsagar</strong>
+              <span>AI & DATA SCIENCE</span>
             </div>
+            <i data-lucide="scan-face"></i>
+          </div>
         </div>
+
+        <div class="floating-chip chip-top">
+          <i data-lucide="brain-circuit"></i>
+          Artificial Intelligence
+        </div>
+
+        <div class="floating-chip chip-bottom">
+          <i data-lucide="chart-no-axes-combined"></i>
+          Data-driven thinking
+        </div>
+
+        <div class="visual-index">01 <span>/ 06</span></div>
+      </div>
+
+      <a class="scroll-cue" href="#about">
+        <span></span> SCROLL TO EXPLORE
+      </a>
     </section>
 
-    <section id="education" class="section">
-        <h2 class="section-title">My <span>Education</span></h2>
-        <div class="education-container">
-            <article class="education-card">
-                <div class="education-year">Final Year</div>
-                <h3>Bachelor of Technology</h3>
-                <h4>Artificial Intelligence & Data Science</h4>
-                <p>
-                    Currently completing my 8th semester, with a focus on
-                    Python, machine learning, artificial intelligence and
-                    data analytics.
-                </p>
-                <span>2022 - 2026</span>
-            </article>
+    <section class="section-shell section-block" id="about">
+      <div class="section-heading reveal">
+        <span class="section-number">01 / ABOUT</span>
+        <h2>Curious mind.<br>
+          <span class="accent-text">Practical builder.</span>
+        </h2>
+      </div>
+
+      <div class="about-layout">
+        <div class="about-intro reveal">
+          <p class="large-copy">
+            I’m an AI & Data Science engineering student who enjoys
+            turning ideas and data into useful solutions.
+          </p>
+
+          <p class="muted-copy">
+            I work with Python, machine learning, SQL and analytics tools.
+            I like learning by building projects and improving them.
+          </p>
+
+          <a class="text-link" href="#contact">
+            Let's work together
+            <i data-lucide="arrow-up-right"></i>
+          </a>
         </div>
+
+        <div class="about-facts reveal">
+          <div class="fact">
+            <span>NAME</span>
+            <strong>Sanket Kshirsagar</strong>
+          </div>
+
+          <div class="fact">
+            <span>DEGREE</span>
+            <strong>B.Tech — AI & DS</strong>
+          </div>
+
+          <div class="fact">
+            <span>COLLEGE</span>
+            <strong>Loknete Shamrao Peje Government College of Engineering, Ratnagiri</strong>
+          </div>
+
+          <div class="fact">
+            <span>GRADUATION</span>
+            <strong>2027</strong>
+          </div>
+
+          <div class="fact">
+            <span>LOCATION</span>
+            <strong>Maharashtra, India</strong>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="skills" class="section">
-        <h2 class="section-title">My <span>Skills</span></h2>
-        <div class="skills-container">
-            <div class="skill">Python</div>
-            <div class="skill">HTML</div>
-            <div class="skill">CSS</div>
-            <div class="skill">JavaScript</div>
-            <div class="skill">SQL</div>
-            <div class="skill">Machine Learning</div>
-            <div class="skill">Data Science</div>
-            <div class="skill">Data Analytics</div>
-            <div class="skill">Advanced Excel</div>
-        </div>
+    <section class="section-shell section-block" id="education">
+      <div class="section-heading reveal">
+        <span class="section-number">02 / EDUCATION</span>
+        <h2>The learning<br>
+          <span class="accent-text">journey.</span>
+        </h2>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline-item reveal">
+          <div class="timeline-date">2023 — 2027</div>
+          <div class="timeline-content">
+            <span class="timeline-tag">CURRENT</span>
+            <h3>Bachelor of Technology — AI & Data Science</h3>
+            <p>Loknete Shamrao Peje Government College of Engineering, Ratnagiri</p>
+            <small>Final Year · Pursuing</small>
+          </div>
+        </article>
+
+        <article class="timeline-item reveal">
+          <div class="timeline-date">12th STANDARD</div>
+          <div class="timeline-content">
+            <h3>Higher Secondary Certificate</h3>
+            <p>Shree Arneshwar Vidyalaya, Arnagaon</p>
+            <small>76.60%</small>
+          </div>
+        </article>
+
+        <article class="timeline-item reveal">
+          <div class="timeline-date">10th STANDARD</div>
+          <div class="timeline-content">
+            <h3>Secondary School Certificate</h3>
+            <p>Ramchandra Dhas Dada Madhyamik Vidyalaya, Khadkat</p>
+            <small>84.80%</small>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <section id="projects" class="section">
-        <h2 class="section-title">My <span>Projects</span></h2>
-        <div class="project-container">
+    <section class="section-shell section-block" id="skills">
+      <div class="section-heading reveal">
+        <span class="section-number">03 / TOOLKIT</span>
+        <h2>Skills I use to<br>
+          <span class="accent-text">make things happen.</span>
+        </h2>
+      </div>
 
-            <div class="project-card">
-                <h3>Data Analysis Project</h3>
-                <p>
-                    Analyzing datasets using Python, Pandas
-                    and Matplotlib to discover useful insights.
-                </p>
-                <span>Python | Pandas | Matplotlib</span>
-            </div>
+      <div class="skills-grid">
+        <article class="skill-card reveal">
+          <i data-lucide="code-2"></i>
+          <h3>Python</h3>
+          <p>Programming</p>
+        </article>
 
-            <div class="project-card">
-                <h3>Machine Learning Project</h3>
-                <p>
-                    A machine learning model that uses data
-                    to make predictions.
-                </p>
-                <span>Python | ML | Scikit-learn</span>
-            </div>
+        <article class="skill-card reveal">
+          <i data-lucide="brain-circuit"></i>
+          <h3>Machine Learning</h3>
+          <p>AI models</p>
+        </article>
 
-            <div class="project-card">
-                <h3>AI Chatbot</h3>
-                <p>
-                    An interactive chatbot designed to
-                    answer user questions.
-                </p>
-                <span>Python | AI</span>
-            </div>
+        <article class="skill-card reveal">
+          <i data-lucide="database"></i>
+          <h3>SQL</h3>
+          <p>Database management</p>
+        </article>
 
-        </div>
+        <article class="skill-card reveal">
+          <i data-lucide="chart-no-axes-combined"></i>
+          <h3>Data Analytics</h3>
+          <p>Analysis & insights</p>
+        </article>
+
+        <article class="skill-card reveal">
+          <i data-lucide="file-spreadsheet"></i>
+          <h3>Advanced Excel</h3>
+          <p>Data management</p>
+        </article>
+
+        <article class="skill-card reveal">
+          <i data-lucide="globe"></i>
+          <h3>HTML / CSS / JS</h3>
+          <p>Web development</p>
+        </article>
+
+        <article class="skill-card reveal">
+          <i data-lucide="workflow"></i>
+          <h3>Data Science</h3>
+          <p>Data processing</p>
+        </article>
+
+        <article class="skill-card reveal">
+          <i data-lucide="activity"></i>
+          <h3>Grafana</h3>
+          <p>Dashboard analytics</p>
+        </article>
+      </div>
     </section>
 
-    <section id="contact" class="section">
-        <h2 class="section-title">Contact <span>Me</span></h2>
-        <div class="contact-box">
-            <p>Interested in working together? Let's connect!</p>
-            <p>Email: kshirsagarsanket553@gmail.com</p>
-            <p>LinkedIn: https://www.linkedin.com/in/sanket-kshirsagar-506591392.</p>
-            <p>GitHub: https://github.com/sanketcode123-ai</p>
-            <a href="mailto:kshirsagarsanket553@gmail.com" class="btn">Send Email</a>
+    <section class="section-shell section-block" id="projects">
+      <div class="section-heading project-heading reveal">
+        <div>
+          <span class="section-number">04 / SELECTED WORK</span>
+          <h2>Things I've<br>
+            <span class="accent-text">worked on.</span>
+          </h2>
         </div>
+        <span class="project-count">03 PROJECTS</span>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card reveal">
+          <div class="project-art art-library">
+            <i data-lucide="library-big"></i><span>01</span>
+          </div>
+          <div class="project-meta">
+            <span>PYTHON · DATABASE</span><span>01</span>
+          </div>
+          <h3>Library Management System</h3>
+          <p>A project to manage books, members, searching, borrowing and transaction records.</p>
+          <a href="https://github.com/sanketcode123-ai" target="_blank">
+            View on GitHub <i data-lucide="arrow-up-right"></i>
+          </a>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-art art-grafana">
+            <i data-lucide="chart-no-axes-combined"></i><span>02</span>
+          </div>
+          <div class="project-meta">
+            <span>GRAFANA · SQL · PYTHON</span><span>02</span>
+          </div>
+          <h3>Grafana Sales Analytics Dashboard</h3>
+          <p>An interactive dashboard concept for exploring sales trends and business data.</p>
+          <a href="https://github.com/sanketcode123-ai" target="_blank">
+            View on GitHub <i data-lucide="arrow-up-right"></i>
+          </a>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-art art-ev">
+            <i data-lucide="battery-charging"></i><span>03</span>
+          </div>
+          <div class="project-meta">
+            <span>MACHINE LEARNING · STREAMLIT</span><span>03</span>
+          </div>
+          <h3>EV Battery Health Prediction</h3>
+          <p>A machine learning project that estimates electric vehicle battery health.</p>
+          <a href="https://github.com/sanketcode123-ai" target="_blank">
+            View on GitHub <i data-lucide="arrow-up-right"></i>
+          </a>
+        </article>
+      </div>
     </section>
 
-    <footer>
-        <p>© 2026 Sanket Kshirsagar | AI & Data Science Portfolio</p>
-    </footer>
+<!-- CERTIFICATES SECTION -->
+<section class="certificates-section" id="certificates">
 
-    <script src="script.js"></script>
+    <div class="section-heading">
+        <span class="section-tag">MY ACHIEVEMENTS</span>
+        <h2>My <span>Certificates</span></h2>
+        <p>Learning new skills and achieving new milestones.</p>
+    </div>
+
+    <div class="certificates-container">
+
+        <div class="certificate-card">
+            <div class="certificate-icon">🏆</div>
+            <h3>Basic Computer Certificate</h3>
+            <p>basic computer certificate.pdf</p>
+            <span class="certificate-label">Computer Skills</span>
+            <a href="certificates/basic%20computer%20certificate.pdf" target="_blank" rel="noopener">
+                View Certificate ↗
+            </a>
+        </div>
+
+        <div class="certificate-card">
+            <div class="certificate-icon">🏅</div>
+            <h3>TCS iON Certificate</h3>
+            <p>TCS iON certificate.pdf</p>
+            <span class="certificate-label">TCS iON</span>
+            <a href="certificates/TCS%20iON%20certificate.pdf" target="_blank" rel="noopener">
+                View Certificate ↗
+            </a>
+        </div>
+
+        <div class="certificate-card">
+            <div class="certificate-icon">🧠</div>
+            <h3>Certificate — Sanket Kshirsagar</h3>
+            <p>iBase Electrosoft LLP</p>
+            <span class="certificate-label">Certificate</span>
+            <a href="certificates/Certificate_Sanket_Kshirsagar.pdf" target="_blank" rel="noopener">
+                View Certificate ↗
+            </a>
+        </div>
+
+        <div class="certificate-card">
+            <div class="certificate-icon">📊</div>
+            <h3>Certificate — Sanket Ramdas Kshirsagar</h3>
+            <p>Artificial Intelligence and Machine Learning</p>
+            <span class="certificate-label">Certificate</span>
+            <a href="certificates/Certificate_for_Sanket_Ramdas_Kshirsagar.pdf" target="_blank" rel="noopener">
+                View Certificate ↗
+            </a>
+        </div>
+
+        <div class="certificate-card">
+            <div class="certificate-icon">💻</div>
+            <h3>Certificate (1)</h3>
+            <p>Certificate (1).pdf</p>
+            <span class="certificate-label">Certificate</span>
+            <a href="certificates/Certificate%20(1).pdf" target="_blank" rel="noopener">
+                View Certificate ↗
+            </a>
+        </div>
+
+        <div class="certificate-card">
+            <div class="certificate-icon">🚀</div>
+            <h3>Internship Certificate</h3>
+            <p>Certificate of internship_page-0001.jpg</p>
+            <span class="certificate-label">Internship</span>
+            <a href="certificates/Certificate%20%20of%20internship_page-0001.jpg" target="_blank" rel="noopener">
+                View Certificate ↗
+            </a>
+        </div>
+
+    </div>
+</section>
+
+    <section class="contact-section section-shell" id="contact">
+      <div class="contact-glow"></div>
+
+      <div class="section-number reveal">05 / CONTACT</div>
+
+      <div class="contact-content reveal">
+        <p class="hero-kicker">HAVE AN IDEA?</p>
+        <h2>Let's build<br>
+          <span class="accent-text">something useful.</span>
+        </h2>
+
+        <p>Interested in AI, Data Science, Python projects or collaboration?</p>
+
+        <a class="button button-primary" href="mailto:kshirsagarsanket553@gmail.com">
+          Start a conversation
+          <i data-lucide="arrow-up-right"></i>
+        </a>
+      </div>
+
+      <div class="contact-links reveal">
+        <a href="mailto:kshirsagarsanket553@gmail.com">
+          <i data-lucide="mail"></i> Email <span>↗</span>
+        </a>
+
+        <a href="tel:+919307351442">
+          <i data-lucide="phone"></i> Phone <span>↗</span>
+        </a>
+
+        <a href="https://www.linkedin.com/in/sanket-kshirsagar-506591392" target="_blank">
+          <i data-lucide="linkedin"></i> LinkedIn <span>↗</span>
+        </a>
+
+        <a href="https://github.com/sanketcode123-ai" target="_blank">
+          <i data-lucide="github"></i> GitHub <span>↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="#home">SANKET<span>.</span></a>
+    <p>Designed & built with curiosity.</p>
+    <a href="#top" class="back-top">BACK TO TOP ↑</a>
+    <small>© <span id="year">2026</span> Sanket Kshirsagar</small>
+  </footer>
+
+  <button class="back-to-top" id="backToTop">
+    <i data-lucide="arrow-up"></i>
+  </button>
 </body>
 </html>
